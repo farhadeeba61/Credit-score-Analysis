@@ -1,0 +1,18 @@
+import sklearn
+import pandas
+import numpy
+import joblib
+import scipy
+
+requirements = f"""streamlit
+scikit-learn=={sklearn.__version__}
+pandas=={pandas.__version__}
+numpy=={numpy.__version__}
+joblib=={joblib.__version__}
+scipy=={scipy.__version__}
+"""
+
+with open("requirements.txt", "w") as f:
+    f.write(requirements)
+
+print(requirements)
