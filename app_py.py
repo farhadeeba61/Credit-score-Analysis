@@ -24,7 +24,7 @@ Original file is located at
 # )
 # 
 # # Load the trained model
-# MODEL_PATH = Path(__file__).resolve().parent / "Credit_score_Analysis_using_paisabazaar data.ipynb"
+# MODEL_PATH = Path(__file__).resolve().parent / "Credit_Score_Analysis_using_paisabazaaar_data.ipynb"
 # 
 # @st.cache_resource
 # def load_model():
