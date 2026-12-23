@@ -17,6 +17,13 @@ st.title("📊 Credit Score Predictor")
 st.write("Enter financial information to predict a credit score category.")
 
 st.info("Educational demonstration only. Do not use for lending decisions.")
+st.subheader("Model Information")
+
+col1, col2, col3 = st.columns(3)
+
+col1.metric("Selected Model", "Random Forest")
+col2.metric("Test Accuracy", "68%")
+col3.metric("Test Macro F1", "67.43%")
 
 BASE_DIR = Path(__file__).resolve().parent
 
@@ -136,10 +143,37 @@ if submitted:
     data["Debt_to_Annual_Income"] = (
         debt / annual_income if annual_income else np.nan
     )
+    import plotly.graph_objects as go
 
     try:
         prediction = model.predict(data)[0]
+
         st.success(f"Predicted Credit Score Category — {prediction}")
+
+        # Probability assigned to the predicted category
+        probabilities = model.predict_proba(data)[0]
+        class_index = list(model.classes_).index(prediction)
+        probability = float(probabilities[class_index]) * 100
+
+        fig = go.Figure(go.Indicator(
+            mode="gauge+number",
+            value=probability,
+            number={"suffix": "%", "valueformat": ".1f"},
+            title={"text": f"Model probability — {prediction}"},
+            gauge={
+                "axis": {"range": [0, 100]},
+                "bar": {"color": "#2563eb"}
+            }
+        ))
+
+        st.plotly_chart(fig, use_container_width=True)
+
+        st.caption(
+            "This shows the model's estimated probability "
+            "for the predicted category. It is not a credit score."
+        )
+
     except Exception as e:
         st.error("Prediction failed.")
         st.exception(e)
+   
