@@ -5,11 +5,11 @@ import joblib
 import scipy
 
 requirements = f"""streamlit
-scikit-learn=={sklearn.__version__}
-pandas=={pandas.__version__}
-numpy=={numpy.__version__}
-joblib=={joblib.__version__}
-scipy=={scipy.__version__}
+scikit-learn==1.6.1
+pandas==2.2.3
+numpy==2.4.6
+joblib==1.6.0
+scipy==1.16.3
 """
 
 with open("requirements.txt", "w") as f:
